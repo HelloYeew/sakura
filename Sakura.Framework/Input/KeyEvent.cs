@@ -30,14 +30,27 @@ public readonly struct KeyEvent
     /// <see cref="TimeSource"/> timeline. Captured from the OS event
     /// timestamp where available, making it more accurate than the time the event is processed.
     /// <see cref="double.NaN"/> when no timestamp was available (e.g. synthesized test input).
+    /// </summary>
     /// <remarks>
     /// For rhythm game implementation, use <see cref="GameplayClock.GetTimeAt"/> to translate this
     /// into gameplay time for hit judgement.
     /// </remarks>
-    /// </summary>
     public readonly double Timestamp;
 
+    /// <summary>
+    /// Whether Control was held when the event was generated. Cmd on macOS is not reported as a modifier.
+    /// </summary>
     public bool ControlPressed => (Modifiers & KeyModifiers.Control) != 0;
+
+    /// <summary>
+    /// Whether Shift was held when the event was generated.
+    /// </summary>
+    public bool ShiftPressed => (Modifiers & KeyModifiers.Shift) != 0;
+
+    /// <summary>
+    /// Whether Alt (Option on macOS) was held when the event was generated.
+    /// </summary>
+    public bool AltPressed => (Modifiers & KeyModifiers.Alt) != 0;
 
     public KeyEvent(Key key, KeyModifiers modifiers, bool isRepeat, double timestamp = double.NaN)
     {
